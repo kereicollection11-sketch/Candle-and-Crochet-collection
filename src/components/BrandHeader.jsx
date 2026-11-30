@@ -21,9 +21,9 @@ export default function BrandHeader({
 
   return (
     <>
-      {/* Circular Logo in Top-Left Corner (Opposite Admin) */}
+      {/* Circular Logo in Top-Left Corner (Scrolls with page) */}
       <div
-        className={`fixed top-4 left-4 z-40 transition-all duration-300 ${
+        className={`absolute top-4 left-4 z-40 transition-all duration-300 ${
           hidden
             ? 'opacity-0 -translate-y-4 pointer-events-none'
             : 'opacity-100'
@@ -49,11 +49,11 @@ export default function BrandHeader({
         </Link>
       </div>
 
-      {/* Admin Link in Top-Right Corner */}
+      {/* Admin Link in Top-Right Corner (Scrolls with page) */}
       {showAdminLink && (
         <Link
           to={adminTo}
-          className={`fixed top-4 right-4 z-40 px-3.5 py-2 rounded-full bg-[#2D2226]/85 hover:bg-[#B8335A] backdrop-blur-md border border-[#C8A262]/60 text-[#FDF6F5] text-[11px] tracking-widest uppercase font-semibold shadow-lg transition-all duration-300 ${
+          className={`absolute top-4 right-4 z-40 px-3.5 py-2 rounded-full bg-[#2D2226]/85 hover:bg-[#B8335A] backdrop-blur-md border border-[#C8A262]/60 text-[#FDF6F5] text-[11px] tracking-widest uppercase font-semibold shadow-lg transition-all duration-300 ${
             hidden
               ? 'opacity-0 -translate-y-4 pointer-events-none'
               : 'opacity-100'
