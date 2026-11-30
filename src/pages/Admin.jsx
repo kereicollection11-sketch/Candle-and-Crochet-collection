@@ -1,3 +1,5 @@
+
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
@@ -13,6 +15,24 @@ const emptyForm = {
   image_url: '',
   in_stock: true,
 };
+
+function getDetailsLabel(storeType) {
+  if (storeType === 'candles') return 'Scent / Burn Time / Size (optional)';
+  if (storeType === 'crochet') return 'Yarn / Dimensions / Care (optional)';
+  return 'Fabric / Blouse Piece / Length (optional)';
+}
+
+function getDetailsPlaceholder(storeType) {
+  if (storeType === 'candles') return 'Vanilla & Amber • ~35 hr burn';
+  if (storeType === 'crochet') return '100% Cotton Yarn • 14x12 in';
+  return 'Pure Silk Blend • Includes blouse piece';
+}
+
+function getNamePlaceholder(storeType) {
+  if (storeType === 'candles') return 'Vanilla Soy Jar Candle';
+  if (storeType === 'crochet') return 'Chunky Crochet Tote Bag';
+  return 'Rose Banarasi Silk Saree';
+}
 
 export default function Admin() {
   const [session, setSession] = useState(null);
@@ -351,6 +371,12 @@ export default function Admin() {
             >
               Crochet
             </Link>
+            <Link
+              to="/saree"
+              className="text-[#5A4A4F] hover:text-[#B8335A] font-medium"
+            >
+              Saree
+            </Link>
             <button
               onClick={handleLogout}
               className="rounded-full bg-[#F7E4E2] hover:bg-[#B8335A] text-[#2D2226] hover:text-[#FDF6F5] border border-[#C8A262]/60 px-3.5 py-1.5 text-xs font-semibold transition-colors"
@@ -393,6 +419,7 @@ export default function Admin() {
               >
                 <option value="candles">Candles</option>
                 <option value="crochet">Crochet</option>
+                <option value="saree">Saree</option>
               </select>
             </div>
 
@@ -407,11 +434,7 @@ export default function Admin() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                placeholder={
-                  form.store_type === 'candles'
-                    ? 'Vanilla Soy Jar Candle'
-                    : 'Chunky Crochet Tote Bag'
-                }
+                placeholder={getNamePlaceholder(form.store_type)}
                 className="w-full rounded-lg bg-[#FDF6F5] border border-[#C8A262]/60 px-3 py-2 text-sm text-[#2D2226] focus:outline-none focus:border-[#B8335A]"
               />
             </div>
@@ -436,9 +459,7 @@ export default function Admin() {
 
             <div>
               <label className="block text-xs font-medium text-[#5A4A4F] mb-1">
-                {form.store_type === 'candles'
-                  ? 'Scent / Burn Time / Size (optional)'
-                  : 'Yarn / Dimensions / Care (optional)'}
+                {getDetailsLabel(form.store_type)}
               </label>
               <input
                 type="text"
@@ -446,11 +467,7 @@ export default function Admin() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, details: e.target.value }))
                 }
-                placeholder={
-                  form.store_type === 'candles'
-                    ? 'Vanilla & Amber • ~35 hr burn'
-                    : '100% Cotton Yarn • 14x12 in'
-                }
+                placeholder={getDetailsPlaceholder(form.store_type)}
                 className="w-full rounded-lg bg-[#FDF6F5] border border-[#C8A262]/60 px-3 py-2 text-sm text-[#2D2226] focus:outline-none focus:border-[#B8335A]"
               />
             </div>
@@ -510,8 +527,8 @@ export default function Admin() {
             <h2 className="text-base font-bold text-[#2D2226]">
               Catalog Items ({visibleProducts.length})
             </h2>
-            <div className="flex gap-1.5 text-xs">
-              {['all', 'candles', 'crochet'].map((tab) => (
+            <div className="flex gap-1.5 text-xs flex-wrap">
+              {['all', 'candles', 'crochet', 'saree'].map((tab) => (
                 <button
                   key={tab}
                   type="button"

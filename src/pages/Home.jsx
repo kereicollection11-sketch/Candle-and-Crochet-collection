@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Flame, Sparkles, ArrowUpRight } from "lucide-react";
+import { Flame, Sparkles, Crown, ArrowUpRight } from "lucide-react";
 import BrandHeader from "../components/BrandHeader";
 import crochetBg from "../assets/crochet-bg.jpeg";
 import candleBg from "../assets/candle-bg.jpeg";
+import sareeBg from "../assets/saree-bg.jpg";
 
 export default function Home() {
   const navigate = useNavigate();
-  const [openingSide, setOpeningSide] = useState(null); // 'crochet' | 'candles' | null
+  const [openingSide, setOpeningSide] = useState(null); // 'crochet' | 'candles' | 'saree' | null
 
   const handleOpenCollection = (side, route) => {
     if (openingSide) return;
@@ -20,6 +21,7 @@ export default function Home() {
 
   const isCrochetOpening = openingSide === "crochet";
   const isCandlesOpening = openingSide === "candles";
+  const isSareeOpening = openingSide === "saree";
   const isTransitioning = openingSide !== null;
 
   return (
@@ -32,7 +34,7 @@ export default function Home() {
         className={`group relative cursor-pointer overflow-hidden flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isCrochetOpening
             ? "flex-[10] z-20"
-            : isCandlesOpening
+            : isTransitioning
               ? "flex-[0.0001] opacity-0 pointer-events-none"
               : "flex-1 hover:md:flex-[1.25] border-b md:border-b-0 md:border-r border-[#C8A262]/55"
         }`}
@@ -54,7 +56,7 @@ export default function Home() {
         />
 
         <div
-          className={`relative z-10 text-center px-6 pt-56 md:pt-72 max-w-md text-[#FDF6F5] transition-all duration-500 ${
+          className={`relative z-10 text-center px-6 max-w-md text-[#FDF6F5] transition-all duration-500 ${
             isTransitioning && !isCrochetOpening
               ? "opacity-0 scale-95"
               : "opacity-100 group-hover:-translate-y-1"
@@ -85,9 +87,9 @@ export default function Home() {
         className={`group relative cursor-pointer overflow-hidden flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isCandlesOpening
             ? "flex-[10] z-20"
-            : isCrochetOpening
+            : isTransitioning
               ? "flex-[0.0001] opacity-0 pointer-events-none"
-              : "flex-1 hover:md:flex-[1.25]"
+              : "flex-1 hover:md:flex-[1.25] border-b md:border-b-0 md:border-r border-[#C8A262]/55"
         }`}
       >
         <div
@@ -108,7 +110,7 @@ export default function Home() {
         />
 
         <div
-          className={`relative z-10 text-center px-6 pt-56 md:pt-72 max-w-md text-[#FDF6F5] transition-all duration-500 ${
+          className={`relative z-10 text-center px-6 max-w-md text-[#FDF6F5] transition-all duration-500 ${
             isTransitioning && !isCandlesOpening
               ? "opacity-0 scale-95"
               : "opacity-100 group-hover:-translate-y-1"
@@ -128,6 +130,60 @@ export default function Home() {
 
           <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B8335A] group-hover:bg-[#9E2448] text-[#FDF6F5] border border-[#C8A262]/60 text-xs uppercase tracking-widest font-semibold shadow-md transition-all duration-300">
             Explore Candles
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
+      </section>
+
+      {/* ================= SIDE 3: SAREE ================= */}
+      <section
+        onClick={() => handleOpenCollection("saree", "/saree")}
+        className={`group relative cursor-pointer overflow-hidden flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isSareeOpening
+            ? "flex-[10] z-20"
+            : isTransitioning
+              ? "flex-[0.0001] opacity-0 pointer-events-none"
+              : "flex-1 hover:md:flex-[1.25]"
+        }`}
+      >
+        <div
+          className={`absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out ${
+            isSareeOpening
+              ? "scale-110 saturate-110"
+              : "saturate-95 group-hover:saturate-110 group-hover:scale-105"
+          }`}
+          style={{ backgroundImage: `url(${sareeBg})` }}
+        />
+
+        <div
+          className={`absolute inset-0 transition-colors duration-500 ${
+            isSareeOpening
+              ? "bg-[#2D2226]/40"
+              : "bg-[#2D2226]/60 group-hover:bg-[#2D2226]/45"
+          }`}
+        />
+
+        <div
+          className={`relative z-10 text-center px-6 max-w-md text-[#FDF6F5] transition-all duration-500 ${
+            isTransitioning && !isSareeOpening
+              ? "opacity-0 scale-95"
+              : "opacity-100 group-hover:-translate-y-1"
+          }`}
+        >
+          <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#FDF6F5]/15 backdrop-blur-md border border-[#C8A262]/60 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+            <Crown className="w-7 h-7 text-[#E5B869]" />
+          </div>
+
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-3">
+            Saree
+          </h1>
+
+          <p className="text-sm md:text-base text-[#F7E4E2] mb-6">
+            Graceful drapes &amp; timeless weaves crafted for special moments.
+          </p>
+
+          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B8335A] group-hover:bg-[#9E2448] text-[#FDF6F5] border border-[#C8A262]/60 text-xs uppercase tracking-widest font-semibold shadow-md transition-all duration-300">
+            Explore Saree
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>

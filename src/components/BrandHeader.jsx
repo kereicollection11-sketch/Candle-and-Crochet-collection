@@ -21,9 +21,9 @@ export default function BrandHeader({
 
   return (
     <>
-      {/* Centered Large Circular Logo */}
+      {/* Circular Logo in Top-Left Corner (Opposite Admin) */}
       <div
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-40 transition-all duration-300 ${
+        className={`fixed top-4 left-4 z-40 transition-all duration-300 ${
           hidden
             ? 'opacity-0 -translate-y-4 pointer-events-none'
             : 'opacity-100'
@@ -32,17 +32,17 @@ export default function BrandHeader({
         <Link
           to="/"
           aria-label="Kirei Collection Home"
-          className="block rounded-full p-2 bg-[#FDF6F5]/95 backdrop-blur-md border-4 border-[#C8A262] shadow-2xl hover:scale-105 transition-transform duration-300"
+          className="block rounded-full p-1 bg-[#FDF6F5]/95 backdrop-blur-md border-2 border-[#C8A262] shadow-lg hover:scale-105 transition-transform duration-300"
         >
           {!imgFailed ? (
             <img
               src={imgSrc}
               alt="Kirei Collection Logo"
               onError={handleImageError}
-              className="w-56 h-56 md:w-80 md:h-80 rounded-full object-cover block bg-[#F7E4E2]"
+              className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover block bg-[#F7E4E2]"
             />
           ) : (
-            <div className="w-56 h-56 md:w-80 md:h-80 rounded-full bg-[#B8335A] text-[#FDF6F5] flex items-center justify-center font-serif text-5xl font-bold">
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#B8335A] text-[#FDF6F5] flex items-center justify-center font-serif text-xl font-bold">
               KC
             </div>
           )}

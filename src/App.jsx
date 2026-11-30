@@ -11,6 +11,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/crochet" element={<Storefront storeType="crochet" />} />
         <Route path="/candles" element={<Storefront storeType="candles" />} />
+        <Route path="/saree" element={<Storefront storeType="saree" />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
     </BrowserRouter>
